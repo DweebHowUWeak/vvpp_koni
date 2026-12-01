@@ -10,24 +10,48 @@ import sys
 """
 
 def security_input(user_input):
-    if 8 >= user_input >= 1:
+    if user_input.isnumeric() and 8 >= int(user_input) >= 1:
         return True
     return False
 
+def security_for_point(point):
+    return 1 <= point[0] <= 8 and 1 <= point[1] <= 8
+
+
 def input_point():
-    
+    point = []
     while (len(point) != 2):
         user_input = input("Please, enter point coordinates: ")
         if security_input(user_input):
-            point = (user_input()).split
+            point = point + [int(user_input)]
         else:
             print("Your input must be 1<= C <= 8")
+    user_point = tuple(point)
     print (user_point)
     return user_point
         
     
 def knight_move(first_point, finish_point):
-    
+    moves = [(2, 1), (1, 2), (-1, 2), (-2, 1), (-2, -1),
+             (-1, -2), (1, -2), (2, -1)]
+    queue = [(first_point, 0)]
+    visited = set()
+    visited.add(first_point)
+    for current_point, time_to_go in queue:
+        if current_point == finish_point:
+            break
+        for move in moves:
+            next_point = (current_point[0] + move[0],
+                          current_point[1] + move[1])
+            if security_for_point(next_point) and next_point not in visited:
+                visited.add(next_point)
+                queue.append((next_point, time_to_go + 1))
+    print(
+        "Minimum number of moves to reach %s from %s: %s",
+        finish_point,
+        first_point,
+        time_to_go
+    )
     return time_to_go
 
 def knight_collision(first_point, second_point):
@@ -61,11 +85,11 @@ def main():
             case "2":
                 second_point = input_point()
             case"3":
-                return
+                knight_collision(first_point, second_point)
             case "4": 
                 finish_point = input_point()
             case "5": 
-                return
+                knight_move(first_point, finish_point)
             case _:
                 print("Invalid option. Please try again.")
             
