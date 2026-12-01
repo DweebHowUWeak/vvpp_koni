@@ -10,15 +10,18 @@ import sys
 """
 
 def security_input(user_input):
+    """Проверка безопасности ввода пользователя."""
     if user_input.isnumeric() and 8 >= int(user_input) >= 1:
         return True
     return False
 
 def security_for_point(point):
+    """Проверка безопасности координат точки."""
     return 1 <= point[0] <= 8 and 1 <= point[1] <= 8
 
 
 def input_point():
+    """Инициализация координат точки пользователем."""
     point = []
     while (len(point) != 2):
         user_input = input("Please, enter point coordinates: ")
@@ -32,6 +35,8 @@ def input_point():
         
     
 def knight_move(first_point, finish_point):
+    """ Функция для нахождения минимального количества
+    ходов коня от первой точки до второй."""
     moves = [(2, 1), (1, 2), (-1, 2), (-2, 1), (-2, -1),
              (-1, -2), (1, -2), (2, -1)]
     queue = [(first_point, 0)]
@@ -47,19 +52,40 @@ def knight_move(first_point, finish_point):
                 visited.add(next_point)
                 queue.append((next_point, time_to_go + 1))
     print(
-        "Minimum number of moves to reach %s from %s: %s",
-        finish_point,
-        first_point,
-        time_to_go
+        "Minimum number of moves to reach "
+        f"{finish_point} from {first_point}: {time_to_go}"
     )
     return time_to_go
 
 def knight_collision(first_point, second_point):
-    
+    """ Функция для нахождения минимального количества
+    ходов коней, чтобы встретиться на одной клетке."""
+    moves = [(2, 1), (1, 2), (-1, 2), (-2, 1), (-2, -1),
+             (-1, -2), (1, -2), (2, -1)]
+    queue = [(first_point, second_point, 0)]
+    visited = set()
+    visited.add((first_point, second_point))
+    for current_first, current_second, time_to_go in queue:
+        if current_first == current_second:
+            break
+        for move in moves:
+            next_first = (current_first[0] + move[0],
+                          current_first[1] + move[1])
+            next_second = (current_second[0] + move[0],
+                           current_second[1] + move[1])
+            if (security_for_point(next_first) and
+                security_for_point(next_second) and
+                (next_first, next_second) not in visited):
+                visited.add((next_first, next_second))
+                queue.append((next_first, next_second, time_to_go + 1))
+    print(
+        f"Minimum number of moves for knights to meet: {time_to_go}"
+    )   
+            
     return time_to_go
 
 def main():
-    
+    """ Основное меню программы."""
     print("Program for some action with your's horse chess figure")
     
     while True:
