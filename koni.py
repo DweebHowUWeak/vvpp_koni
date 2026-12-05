@@ -11,9 +11,10 @@ import sys
 
 def security_input(user_input):
     """Проверка безопасности ввода пользователя."""
-    if user_input.isnumeric() and 8 >= int(user_input) >= 1:
-        return True
-    return False
+    for number in user_input:
+        if number.isnumeric() and 8 >= int(number) >= 1:
+            return True
+        return False
 
 def security_for_point(point):
     """Проверка безопасности координат точки."""
@@ -24,9 +25,10 @@ def input_point():
     """Инициализация координат точки пользователем."""
     point = []
     while (len(point) != 2):
-        user_input = input("Please, enter point coordinates: ")
+        user_input = input("Please, enter point coordinates: ").split(' ')
         if security_input(user_input):
-            point = point + [int(user_input)]
+            for number in user_input:
+                point = point + [int(number)]
         else:
             print("Your input must be 1<= C <= 8")
     user_point = tuple(point)
