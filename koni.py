@@ -11,9 +11,13 @@ import sys
 
 def security_input(user_input):
     """Проверка безопасности ввода пользователя."""
-    for number in user_input:
-        if number.isnumeric() and 8 >= int(number) >= 1:
-            return True
+    if len(user_input) <= 2:
+        for number in user_input:
+            if number.isnumeric() and 8 >= int(number) >= 1:
+                return True
+            return False
+    else:
+        print("Coordinates of chess horse can have only 2 points")
         return False
 
 def security_for_point(point):
